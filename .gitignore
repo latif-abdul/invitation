@@ -1,4 +1,5 @@
 guests_raw.csv
 output_links.csv
+data/guests.json
 .originals/
 .DS_Store
