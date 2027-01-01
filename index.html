@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Undangan Pernikahan</title>
+<!-- BASE_URL dan GAS_API_URL ada di config.js, digunakan juga oleh scanner. -->
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<header class="cover" id="cover">
+<div class="intro">
+<svg class="seal" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<circle cx="40" cy="40" r="38"/><path d="M18 36 40 19 62 36V58H18Z M18 36 40 49 62 36 M18 58 34 46 M62 58 46 46"/>
+<path d="M40 40C26 31 38 27 40 33 42 27 54 31 40 40Z" fill="currentColor"/>
+</svg>
+<small>Undangan Pernikahan</small>
+<div id="gate" role="status"><h1>Memeriksa undangan…</h1></div>
+<div id="welcome" hidden>
+<h1>Ayu <em>&amp;</em> Arga</h1>
+<p class="date">Minggu, 12 Desember 2027</p>
+<div class="divider">✦</div>
+<p>Kepada Yth.</p><h3 id="guest"></h3><p id="quota"></p>
+<button id="open">Buka Undangan</button>
+</div>
+</div>
+</header>
+<main hidden id="inside">
+<section class="landscape">
+<div class="parallax" aria-hidden="true">
+<div class="layer sky"></div>
+<div class="layer sun"></div>
+<div class="layer ridge ridge0"></div>
+<div class="layer ridge ridge1"></div>
+<div class="layer ridge ridge2"></div>
+<div class="layer ridge ridge3"></div>
+<svg class="birds" viewBox="0 0 150 70" fill="currentColor">
+<path id="bird" d="M0 0Q15 0 22 10Q30 0 46 3Q30 5 22 16Q15 5 0 0"/>
+<use href="#bird" transform="translate(65 26) scale(.72)"/>
+<use href="#bird" transform="translate(111 4) scale(.48)"/>
+</svg></div>
+<div><small>Hari bahagia kami</small><h1>Ayu <em>&amp;</em> Arga</h1>
+<p id="day"></p><div id="clock" class="flex justify-center gap-5"></div></div>
+<button id="next" aria-label="Lanjut ke profil mempelai">↓</button>
+</section>
+<section id="couple"><blockquote>“Bersamamu, aku ingin merawat hal-hal sederhana. Secangkir teh di pagi hari, cerita selepas senja, dan doa sebelum terlelap.”</blockquote>
+<div class="divider">✦</div>
+<small>Kedua Mempelai</small>
+<h2>Ayu Larasati</h2><p>Putri Bapak [Nama Ayah] dan Ibu [Nama Ibu]</p>
+<em>&amp;</em><h2>Arga Pratama</h2><p>Putra Bapak [Nama Ayah] dan Ibu [Nama Ibu]</p>
+</section>
+<section class="event" id="event-1"><small>Rangkaian Acara</small></section>
+<section class="event" id="event-2"><small>Rangkaian Acara</small></section>
+<section><small>Undangan Anda</small><h2>Tiket Masuk Digital</h2>
+<div id="qr"></div><h3 id="holder"></h3><p id="details"></p>
+<p>Tunjukkan kode ini kepada panitia saat tiba di lokasi.</p></section>
+<section><small>RSVP</small><h2>Konfirmasi Kehadiran</h2>
+<form class="mx-auto max-w-md text-left">
+<label>Kehadiran<select name="attendance"><option>Hadir</option><option>Tidak Hadir</option></select></label>
+<label>Jumlah orang, termasuk Anda<input type="number" name="count" min="1" value="1" required></label>
+<label>Doa dan ucapan<textarea name="message" maxlength="500" rows="3"></textarea></label>
+<p id="notice" hidden>Nama dan ucapan Anda akan terlihat oleh tamu lain.</p>
+<button id="send">Lanjut ke WhatsApp</button><p role="status" id="status"></p>
+</form>
+<div class="wishes">
+<h3 id="wish-title">Doa &amp; Ucapan</h3>
+<button id="refresh" hidden>Perbarui</button>
+<div id="wish-list" role="region" aria-labelledby="wish-title" tabindex="0">Daftar ucapan tersedia setelah Google Sheets terhubung.</div>
+</div></section>
+<section id="gift"><small>Tanda Kasih</small><h2>Amplop Digital</h2>
+<p id="bank"></p><h3 id="account"></h3><button id="copy">Salin Nomor Rekening</button></section>
+<footer><p>Terima kasih atas doa dan kehadiran Anda.</p><h3>Ayu &amp; Arga</h3></footer>
+<button id="music" aria-label="Putar musik">♫</button>
+</main>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

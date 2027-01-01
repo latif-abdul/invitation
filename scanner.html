@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in Panitia</title><link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head><body>
+<section style="max-width:540px;margin:auto">
+<small>Panitia Pernikahan</small><h2>Check-in Tamu</h2>
+<p id="mode"></p>
+<label id="auth">Kode panitia<input type="password" id="key" autocomplete="off"></label>
+<div id="reader"></div>
+<button id="camera">Pindai QR</button>
+<form><label>Token manual<input required id="token" autocapitalize="off" spellcheck="false"></label>
+<button>Periksa Tiket</button></form>
+<h3 role="status" id="result"></h3>
+<button id="confirm" hidden>Catat Kehadiran</button>
+</section><script type="module" src="scanner.js"></script>
+</body></html>
