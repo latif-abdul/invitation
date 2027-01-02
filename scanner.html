@@ -1,18 +1,42 @@
 <!doctype html>
 <html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check-in Panitia</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Meja Penerima Tamu</title>
+<link rel="stylesheet" href="scanner.css">
 <script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script type="module" src="scanner.js"></script>
 </head><body>
-<section style="max-width:540px;margin:auto">
-<small>Panitia Pernikahan</small><h2>Check-in Tamu</h2>
-<p id="mode"></p>
-<label id="auth">Kode panitia<input type="password" id="key" autocomplete="off"></label>
-<div id="reader"></div>
-<button id="camera">Pindai QR</button>
-<form><label>Token manual<input required id="token" autocapitalize="off" spellcheck="false"></label>
-<button>Periksa Tiket</button></form>
-<h3 role="status" id="result"></h3>
-<button id="confirm" hidden>Catat Kehadiran</button>
-</section><script type="module" src="scanner.js"></script>
+<header><div class="bar">
+<div>Undangan hadir<strong id="total">– / –</strong></div>
+<div>Orang masuk<strong id="pax">–</strong></div>
+<button id="add" disabled>+ Input Walk-in</button>
+</div></header>
+<main>
+<small>PANITIA PERNIKAHAN</small>
+<h1>Meja penerima tamu</h1>
+<form id="auth" hidden><label>Kode panitia<input id="key" type="password" required autocomplete="off"></label><button>Masuk</button></form>
+<div id="mode" role="status">Menyiapkan daftar…</div>
+<div id="desk" hidden>
+<button id="sync" class="link">Perbarui data</button>
+<button id="camera">▣　Pindai QR</button>
+<div id="preview" hidden><div id="reader"></div><button id="close">Tutup kamera</button></div>
+<div id="result" role="status" hidden></div>
+<form id="confirm" hidden>
+<label>Jumlah Tamu Hadir<input id="count" type="number" min="1" inputmode="numeric" required></label>
+<button>Tandai Hadir</button>
+</form>
+<h2>Cari manual</h2>
+<form id="search"><input type="search" aria-label="Cari tamu" id="query" placeholder="Nama, kode, relasi atau token QR" autocomplete="off"><button>Cari</button></form>
+<div id="results"></div>
+</div>
+</main>
+<dialog id="modal"><form id="walk">
+<h2>Input Walk-in</h2>
+<label>Nama Tamu<input name="nama" maxlength="120" required pattern=".*\S.*"></label>
+<label>Keterangan / Asal<input name="keterangan" maxlength="120" required pattern=".*\S.*"></label>
+<label>Jumlah Orang Hadir<input name="pax_hadir" type="number" inputmode="numeric" min="1" value="1" required></label>
+<label><input type="checkbox" name="acc" required> Disetujui Keluarga Dalam</label>
+<button>Simpan Walk-in</button><button type="button" class="link" id="cancel">Batal</button>
+</form></dialog>
 </body></html>

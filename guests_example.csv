@@ -1,3 +1,3 @@
-id_tamu,nama,pax,sesi
-001,Bapak Budi & Ibu Sari,2,1
-002,Nadia Putri,1,2
+id_tamu,nama,pax,sesi,kode,keterangan
+001,Bapak Budi & Ibu Sari,2,1,M-001,Tetangga RT 04
+002,Nadia Putri,1,2,M-002,Teman Polinema
